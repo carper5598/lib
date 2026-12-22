@@ -23,7 +23,7 @@ import com.example.minilibrary.data.BookStatus
 import com.example.minilibrary.data.Shelf
 import java.io.File
 
-private enum class PhotoTarget { FRONT, BACK, SPINE }
+private enum class PhotoTarget { FRONT, SPINE }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -31,7 +31,7 @@ fun AddBookDialog(
     shelves: List<Shelf>,
     onDismiss: () -> Unit,
     onAdd: (shelfId: Long, title: String, author: String, comment: String,
-            status: BookStatus, front: String?, back: String?, spine: String?) -> Unit
+            status: BookStatus, front: String?, spine: String?) -> Unit
 ) {
     val context = LocalContext.current
     var shelfId by remember { mutableStateOf(shelves.firstOrNull()?.id ?: 0L) }
@@ -39,7 +39,6 @@ fun AddBookDialog(
     var author by remember { mutableStateOf("") }
     var status by remember { mutableStateOf(BookStatus.WANT_TO_READ) }
     var front by remember { mutableStateOf<String?>(null) }
-    var back by remember { mutableStateOf<String?>(null) }
     var spine by remember { mutableStateOf<String?>(null) }
     var shelfPicker by remember { mutableStateOf(false) }
     var pendingFile by remember { mutableStateOf<File?>(null) }
@@ -53,7 +52,6 @@ fun AddBookDialog(
             if (path != null) {
                 when (pendingTarget) {
                     PhotoTarget.FRONT -> front = path
-                    PhotoTarget.BACK -> back = path
                     PhotoTarget.SPINE -> spine = path
                     null -> {}
                 }
@@ -84,7 +82,6 @@ fun AddBookDialog(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PhotoSlot("Корешок", spine, Modifier.weight(1f)) { capture(PhotoTarget.SPINE) }
                     PhotoSlot("Спереди", front, Modifier.weight(1f)) { capture(PhotoTarget.FRONT) }
-                    PhotoSlot("Сзади", back, Modifier.weight(1f)) { capture(PhotoTarget.BACK) }
                 }
 
                 OutlinedTextField(
@@ -131,7 +128,7 @@ fun AddBookDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    onAdd(shelfId, title.trim(), author.trim(), "", status, front, back, spine)
+                    onAdd(shelfId, title.trim(), author.trim(), "", status, front, spine)
                 },
                 enabled = title.isNotBlank() && shelfId != 0L
             ) { Text("Добавить") }
