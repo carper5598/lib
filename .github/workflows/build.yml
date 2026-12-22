@@ -24,6 +24,9 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: List source files
+        run: find app/src/main/java -type f | sort
+
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
 
