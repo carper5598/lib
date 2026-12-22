@@ -71,8 +71,8 @@ fun LibraryScreen(viewModel: LibraryViewModel = viewModel()) {
         AddBookDialog(
             shelves = shelves.map { it.shelf },
             onDismiss = { showAddBook = false },
-            onAdd = { shelfId, title, author, comment, status, front, back, spine ->
-                viewModel.addBook(shelfId, title, author, comment, status, front, back, spine)
+            onAdd = { shelfId, title, author, comment, status, front, spine ->
+                viewModel.addBook(shelfId, title, author, comment, status, front, spine)
                 showAddBook = false
             }
         )
